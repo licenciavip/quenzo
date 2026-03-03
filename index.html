@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quenzo.app</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header glass">
+      <div class="brand-wrap">
+        <div class="brand-dot"></div>
+        <h1>Quenzo.app</h1>
+      </div>
+      <div class="header-actions">
+        <button id="currencyToggle" class="icon-btn" aria-label="Cambiar moneda">MXN</button>
+        <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema">🌙</button>
+        <button class="icon-btn" aria-label="Notificaciones">🔔</button>
+        <button class="avatar" aria-label="Perfil">QA</button>
+      </div>
+    </header>
+
+    <main id="app" class="app-container"></main>
+
+    <button id="fab" class="fab" aria-label="Agregar transacción">＋</button>
+
+    <nav class="bottom-nav glass">
+      <button class="nav-item active" data-view="dashboard">Inicio</button>
+      <button class="nav-item" data-view="transactions">Movs</button>
+      <button class="nav-item nav-plus" id="navPlus" aria-label="Nueva transacción">＋</button>
+      <button class="nav-item" data-view="stats">Stats</button>
+      <button class="nav-item" data-view="categories">Categorías</button>
+    </nav>
+
+    <aside id="sheet" class="sheet" aria-hidden="true">
+      <div class="sheet-content glass">
+        <div class="sheet-header">
+          <h3>Nueva transacción</h3>
+          <button id="closeSheet" class="icon-btn" aria-label="Cerrar">✕</button>
+        </div>
+        <form id="transactionForm" class="form-grid">
+          <label>
+            Tipo
+            <select name="type" required>
+              <option value="income">Ingreso</option>
+              <option value="expense">Gasto</option>
+            </select>
+          </label>
+          <label>
+            Descripción
+            <input type="text" name="title" placeholder="Ej. Supermercado" required />
+          </label>
+          <label>
+            Categoría
+            <input type="text" name="category" placeholder="Ej. Alimentación" required />
+          </label>
+          <label>
+            Monto
+            <input type="number" name="amount" min="1" required />
+          </label>
+          <label>
+            Fecha
+            <input type="date" name="date" required />
+          </label>
+          <button type="submit" class="primary-btn">Guardar</button>
+        </form>
+      </div>
+    </aside>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
